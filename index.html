@@ -258,7 +258,14 @@
                 </div>
 
                 <!-- Quick Filters -->
-                <div class="quick-filters flex items-center space-x-3 space-x-reverse">
+                <div class="quick-filters flex flex-wrap items-center gap-3">
+                    <div id="jobFilterWrapper" class="flex items-center space-x-1.5 space-x-reverse">
+                        <label for="jobFilter" class="text-xs font-bold text-slate-500">الإدارة / الوظيفة:</label>
+                        <select id="jobFilter" onchange="onJobFilterChange()" class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="all">جميع الوظائف</option>
+                        </select>
+                    </div>
+
                     <div class="flex items-center space-x-1.5 space-x-reverse">
                         <label for="shiftFilter" class="text-xs font-bold text-slate-500">فلتر الوردية:</label>
                         <select id="shiftFilter" onchange="renderTable()" class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
@@ -291,6 +298,7 @@
                     <h2 class="font-bold text-slate-800" id="tableTitle">جدول الحضور والورديات</h2>
                     <span class="rest-legend" aria-label="أيام الراحة الثابتة"><i class="dot dot-red"></i>الحمراء: 1 <i class="dot dot-blue"></i>الزرقاء: 21 <i class="dot dot-yellow"></i>الصفراء: 11</span>
                     <span id="activeTeamBadge" class="bg-slate-100 text-slate-600 border border-slate-200 text-[13px] font-bold px-2 py-0.5 rounded-full">اختر وردية</span>
+                    <span id="activeJobBadge" class="hidden bg-cyan-50 text-cyan-800 border border-cyan-200 text-[13px] font-bold px-2 py-0.5 rounded-full"></span>
                 </div>
                 <div class="text-xs text-slate-500 flex items-center space-x-3 space-x-reverse">
                     <span id="attendanceHint">💡 انقر على أي خلية لتغيير الحالة أو تسجيل التأخير والملاحظات</span>
@@ -962,14 +970,14 @@
     <!-- APPLICATION JAVASCRIPT ENGINE -->
     <!-- ============================================================= -->
     <script src="./js/core.js?v=1"></script>
-    <script src="./js/state.js?v=1"></script>
+    <script src="./js/state.js?v=2"></script>
     <script src="./js/rules.js?v=1"></script>
-    <script src="./js/attendance.js?v=2"></script>
-    <script src="./js/employees.js?v=1"></script>
-    <script src="./js/reports.js?v=1"></script>
+    <script src="./js/attendance.js?v=3"></script>
+    <script src="./js/employees.js?v=2"></script>
+    <script src="./js/reports.js?v=2"></script>
     <script src="./js/shifts.js?v=1"></script>
-    <script src="./js/auth.js?v=1"></script>
-    <script src="./js/cloud.js?v=2"></script>
+    <script src="./js/auth.js?v=2"></script>
+    <script src="./js/cloud.js?v=3"></script>
     <script src="./js/ui.js?v=1"></script>
     <script type="module" src="./firebase-cloud.js?v=6" onerror="firebaseLoadFailed = true; updateCloudUI('تعذر تحميل Firebase'); showSignedOut()"></script>
     <script>if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));</script>

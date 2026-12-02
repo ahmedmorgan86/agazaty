@@ -262,7 +262,7 @@
             let html = '';
 
             const usedLeaves = {};
-            const visibleEmployees = employees.filter(emp => isAdmin ? (!activeTeam || emp.team === activeTeam) : canAccessEmployee(emp));
+            const visibleEmployees = employees.filter(emp => isAdmin ? ((!activeTeam || emp.team === activeTeam) && matchesJobFilter(emp)) : canAccessEmployee(emp));
             visibleEmployees.forEach(emp => {
                 usedLeaves[emp.id] = { annual: 0, casual: 0, permMinutes: 0 };
             });

@@ -155,6 +155,8 @@
             applyThemePref();
             currentProfile = null;
             isAdmin = false;
+            const jobFilterEl = document.getElementById('jobFilter');
+            if (jobFilterEl) jobFilterEl.value = 'all';
             renderJobs();
             activeTeam = null;
             employees = [];
@@ -191,6 +193,8 @@
                 .forEach(([id, team]) => document.getElementById(id).classList.toggle('hidden', !isAdmin && currentProfile?.team !== team));
             document.querySelector('.team-controls').classList.toggle('single-team', !isAdmin);
             document.getElementById('backupControls').classList.toggle('hidden', !isAdmin);
+            document.getElementById('jobFilterWrapper')?.classList.toggle('hidden', !isAdmin);
+            updateActiveJobBadge();
             document.getElementById('myReportButton').classList.toggle('hidden', !myReportEmployee());
             document.getElementById('manageJobsButton').classList.toggle('hidden', !isAdmin);
             document.getElementById('mobileJobsButton').classList.toggle('hidden', !isAdmin);
@@ -236,6 +240,7 @@
                 return;
             }
             ensureMonthDates(currentMonth);
+            renderJobFilterOptions();
             showSignedInProfile();
             renderEmployeeCards();
             if (!document.getElementById('rotationMatrixModal').classList.contains('hidden')) renderShiftEditor();

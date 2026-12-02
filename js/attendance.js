@@ -200,11 +200,12 @@
             const searchTerm = (document.getElementById('searchEmployeeInput').value || '').trim().toLowerCase();
             const dates = Object.keys(attendanceData).sort().filter(d => d.startsWith(currentMonth));
             
-            // Filter employees by search
+            // Filter employees by job & search
             const filteredEmployees = employees.filter(emp => emp.team === activeTeam &&
-                canAccessEmployee(emp) && (
+                canAccessEmployee(emp) && matchesJobFilter(emp) && (
                 emp.name.toLowerCase().includes(searchTerm) || (emp.code && emp.code.toLowerCase().includes(searchTerm)))
             );
+            updateActiveJobBadge();
 
             // 1. Build Header
             const headerRow = document.getElementById('tableHeaderRow');
@@ -303,6 +304,14 @@
                 bodyHTML += `</tr>`;
             });
 
+            if (filteredEmployees.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="3" class="selection-empty"><i class="fa-solid fa-users-slash"></i>لا يوجد موظفون مطابقون للوردية والإدارة المحددة.</td></tr>';
+                document.getElementById('tableFooter').innerHTML = '';
+                renderKPICards(totals, filteredEmployees);
+                renderMobileAttendance(dates, filteredEmployees, shiftFilter);
+                return;
+            }
+
             tbody.innerHTML = bodyHTML;
 
             // 3. Build Footer Totals
@@ -349,7 +358,7 @@
                         <span><strong>${escapeHTML(emp.name)}</strong><small>${escapeHTML(emp.job || 'غير محددة')} · ${escapeHTML(emp.code)}${teamOn(emp, date) !== activeTeam ? ` · وردية ذلك اليوم: ${escapeHTML(TEAM_NAMES_AR[teamOn(emp, date)] || '')}` : ''}</small>${rec.notes ? `<small>${escapeHTML(rec.notes)}</small>` : ''}</span>
                         <span class="text-left">${getStatusBadge(displayedStatus(date, emp, rec))}<small>${rec.delay ? `${Number(rec.delay)} دقيقة تأخير` : (isFixedRest(date, emp) ? 'راحة ثابتة' : 'بدون تأخير')}</small></span>
                     </button>`;
-                }).join('') : '<p class="p-3 text-slate-500">لا يوجد موظفون في هذه الوردية.</p>';
+                }).join('') : '<p class="p-3 text-slate-500">لا يوجد موظفون مطابقون للفلتر في هذه الوردية.</p>';
                 return `<article class="day-card"><div class="day-card-head"><strong>${escapeHTML(day.day)} · ${date}</strong><span class="text-xs font-bold text-cyan-800">${escapeHTML(shift)}</span></div>${people}</article>`;
             }).join('') || '<div class="selection-empty">لا توجد أيام مطابقة للفلتر.</div>';
         }

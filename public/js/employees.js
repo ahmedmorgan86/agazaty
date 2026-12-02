@@ -125,6 +125,7 @@
                 select.innerHTML = `<option value="">اختر الإدارة</option>${availableJobs.map(name => `<option value="${escapeHTML(name)}">${escapeHTML(name)}</option>`).join('')}`;
                 if (availableJobs.includes(selected)) select.value = selected;
             }
+            renderJobFilterOptions();
             document.getElementById('jobManager').classList.toggle('hidden', !isAdmin);
             document.getElementById('jobItems').innerHTML = availableJobs.map((name, index) => `<div class="rounded-xl border border-slate-200 p-2 bg-slate-50"><span>${escapeHTML(name)}</span><button type="button" class="text-cyan-700 mx-2" onclick="editJob(${index})">تعديل</button><button type="button" class="text-red-700" onclick="deleteJob(${index})">حذف</button></div>`).join('');
         }
@@ -318,6 +319,7 @@
                 }
                 renderEmployeesDirectory();
                 renderEmployeeCards();
+                renderJobFilterOptions();
                 resetEmployeeForm();
                 renderTable();
                 showNotice(isAdmin && !id && code !== '5686' ? 'تم إنشاء الحساب. احفظ كلمة المرور المؤقتة المعروضة.' : 'تم حفظ بيانات الموظف وأرصدته.');

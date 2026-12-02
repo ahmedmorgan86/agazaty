@@ -248,7 +248,7 @@
             ensureMonthDates(currentMonth);
             const dates = Object.keys(attendanceData).sort().filter(d => d.startsWith(currentMonth));
             const exportRows = [];
-            const visibleEmployees = employees.filter(emp => emp.team === activeTeam && canAccessEmployee(emp));
+            const visibleEmployees = employees.filter(emp => emp.team === activeTeam && canAccessEmployee(emp) && matchesJobFilter(emp));
 
             const h1 = ["التاريخ", "اليوم", "الوردية"];
             visibleEmployees.forEach(emp => {

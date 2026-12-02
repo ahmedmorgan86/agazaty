@@ -50,6 +50,39 @@
         }
         const employeeKey = emp => emp?.groupKey || (emp?.team && emp?.job ? `${emp.team}|${emp.job}` : '');
         const canAccessEmployee = emp => isAdmin || Boolean(currentProfile && employeeKey(emp) === employeeKey(currentProfile));
+        function getSelectedJobFilter() {
+            const select = document.getElementById('jobFilter');
+            return select ? (select.value || 'all') : 'all';
+        }
+        function matchesJobFilter(emp) {
+            const selectedJob = getSelectedJobFilter();
+            return !selectedJob || selectedJob === 'all' || (emp?.job || '') === selectedJob;
+        }
+        function updateActiveJobBadge() {
+            const badge = document.getElementById('activeJobBadge');
+            if (!badge) return;
+            const selectedJob = getSelectedJobFilter();
+            const show = isAdmin && selectedJob && selectedJob !== 'all';
+            badge.classList.toggle('hidden', !show);
+            badge.textContent = show ? `الإدارة: ${selectedJob}` : '';
+        }
+        function renderJobFilterOptions() {
+            const select = document.getElementById('jobFilter');
+            if (!select) return;
+            const selected = select.value || 'all';
+            const jobs = [...new Set([
+                ...availableJobs,
+                ...employees.map(emp => (emp.job || '').trim()).filter(Boolean)
+            ])];
+            select.innerHTML = `<option value="all">جميع الوظائف</option>${jobs.map(name => `<option value="${escapeHTML(name)}">${escapeHTML(name)}</option>`).join('')}`;
+            select.value = jobs.includes(selected) ? selected : 'all';
+            updateActiveJobBadge();
+        }
+        function onJobFilterChange() {
+            selectedKpiEmployeeId = null;
+            updateActiveJobBadge();
+            renderTable();
+        }
         let registrationListener = null;
         let pendingRegistrations = [];
         let jobListener = null;
