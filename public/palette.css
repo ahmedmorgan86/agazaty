@@ -31,6 +31,7 @@
 .dark .badge-shift-night { background: #16181c; color: #d4dae2; }
 /* dark surfaces: black, no blue-grey tint */
 .dark .app-header { background: #000 !important; border-bottom: 1px solid var(--line); box-shadow: none; }
+.dark .header-brand-mark, .dark .login-brand-mark { background: #e8eff2; border-color: rgba(131, 227, 210, .28); box-shadow: 0 6px 18px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .65); }
 .dark .app-hero, .dark .dashboard-intro { background: linear-gradient(135deg, #0a2e2a, #050b0d) !important; border: 1px solid var(--line); }
 .dark .login-screen, .dark .login-screen .login-card, .dark .login-card { background: #000 !important; }
 .dark .login-screen .login-card { background: var(--surface) !important; border-color: var(--line); color: var(--ink); }

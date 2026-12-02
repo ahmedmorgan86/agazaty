@@ -95,8 +95,8 @@
             .notice-stack { top: 10px; left: 10px; width: calc(100vw - 20px); }
             .header-top { padding: 10px 14px; gap: 8px; }
             .header-brand { gap: 8px; }
-            .header-brand-mark { width: 64px; height: 64px; border-radius: 12px; }
-            .header-brand-mark img { width: 60px; height: 60px; }
+            .header-brand-mark { width: 52px; height: 52px; padding: 4px; border-radius: 13px; overflow: hidden; }
+            .header-brand-mark img { width: 100%; height: 100%; }
             .header-brand strong { font-size: 13px; }
             .header-brand span, .header-user-label span { display: none; }
             .header-user-label strong { font-size: 13px; max-width: 94px; overflow: hidden; text-overflow: ellipsis; }
